@@ -1,0 +1,11 @@
+node_modules/
+*.log
+.DS_Store
+
+# Compiled binaries
+drogon-server/server
+cpp-basic/server
+
+# Test artifacts
+/tmp/
+*.json.bak

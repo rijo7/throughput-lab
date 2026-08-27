@@ -1,0 +1,24 @@
+{
+  "name": "throughput-lab",
+  "version": "1.0.0",
+  "description": "A zero-budget exploration of high-throughput HTTP serving: single-threaded vs clustered Node.js, disk vs memory caching with Redis, and Node.js vs a real async C++ framework (Drogon).",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test tests/servers.test.js"
+  },
+  "keywords": [
+    "performance",
+    "benchmarking",
+    "nodejs",
+    "drogon",
+    "redis",
+    "clustering"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "autocannon": "^8.0.0",
+    "pg": "^8.23.0",
+    "redis": "^6.2.1"
+  }
+}
