@@ -1,0 +1,29 @@
+{
+  "name": "throughput-lab",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+
+  // Runs once when the Codespace is created. Installs everything needed
+  // for every server in this repo: Node deps, Drogon/C++ build tools,
+  // Redis, and a real seeded PostgreSQL database.
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y g++ cmake libdrogon-dev libjsoncpp-dev libssl-dev redis-server postgresql postgresql-contrib && sudo service postgresql start && sudo -u postgres psql -c \"ALTER USER postgres PASSWORD 'postgres';\" && sudo -u postgres createdb minirps && sudo -u postgres psql -d minirps -c \"CREATE TABLE users (id INT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL); INSERT INTO users SELECT i, 'user_' || i, 'user_' || i || '@example.com' FROM generate_series(1, 1000) AS i;\" && npm install && (cd drogon-server && g++ -std=c++17 -O2 -I/usr/include/jsoncpp main.cc -o server -ldrogon -ltrantor -ljsoncpp -lssl -lcrypto -pthread) && echo 'Setup complete. See README.md for how to run each demo.'",
+
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+
+  // Forward all four demo ports privately — Codespaces development only,
+  // not intended for public hosting.
+  "forwardPorts": [3000, 3001, 3002, 8080],
+  "portsAttributes": {
+    "8080": { "label": "Drogon server", "visibility": "private" },
+    "3000": { "label": "Node basic", "visibility": "private" },
+    "3001": { "label": "Node cluster", "visibility": "private" },
+    "3002": { "label": "Node + Redis", "visibility": "private" }
+  },
+
+  "hostRequirements": {
+    "cpus": 2
+  }
+}
